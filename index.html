@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I use Claude</title>
+<meta name="description" content="Insights and workflows for getting the best out of Claude, with interactive demos you can play with. By John Akindipe.">
+<meta name="author" content="John Akindipe">
+<link rel="canonical" href="https://johnakindipe.github.io/how-i-use-claude/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How I use Claude">
+<meta property="og:description" content="Insights and workflows for getting the best out of Claude, with interactive demos you can play with. By John Akindipe.">
+<meta property="og:url" content="https://johnakindipe.github.io/how-i-use-claude/">
+<meta property="og:image" content="https://johnakindipe.github.io/how-i-use-claude/img/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The article’s title, How I use Claude, under soft green hills and a pink morning sky">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@Janhublot">
+<meta name="theme-color" content="#F8C6D3">
+<link rel="preload" href="fonts/InstrumentSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/bundle.css">
+<link rel="stylesheet" href="css/page.css">
+<link rel="stylesheet" href="css/sim.css">
+<link rel="stylesheet" href="css/skill.css">
+<link rel="stylesheet" href="css/chromesim.css">
+</head>
+<body>
+<main class="sh" id="page">
+
+<header class="opening">
+  <div class="band">
+    <div id="sun" role="slider" tabindex="0" aria-label="Time of day" aria-valuemin="0" aria-valuemax="100" aria-valuenow="12" aria-valuetext="Morning"><i></i><span aria-hidden="true">Drag me</span></div>
+    <svg id="land" aria-hidden="true"></svg>
+    <svg id="way" aria-hidden="true"></svg>
+  </div>
+  <h1>How I use Claude</h1>
+  <p class="byline">Published by <b>John Akindipe</b>, <span>December 2026</span></p>
+</header>
+
+<article>
+
+<div class="text" id="introduction">
+  <h2>Introduction</h2>
+  <p>Claude, ChatGPT and Gemini have free tiers that allow some amount of usage. Of these, based on my personal experience, ChatGPT strikes the most balance between generous usage and utility. Gemini is more generous but has room for improvement as regards capacity. Claude is the most capable of the three but has very restrictive usage limits.</p>
+  <p>I got Gemini’s Pro plan, but saw there was a lot of room for improvement. I contemplated getting either a Claude or ChatGPT subscription but wasn’t sure which to go for. On the one hand, there was ChatGPT, which I knew struck a good balance between usage limits and utility, and on the other was Claude, which was extremely capable but very restrictive. After a bit of research (mainly sojourns into subreddits), I settled on Claude and got a Claude Pro subscription.</p>
+  <p>In this article, I will highlight some insights from using Claude, and describe some workflows that have enabled me to get the best out of Claude. To start with, I’ll discuss model selection.</p>
+</div>
+
+<section id="model-selection" aria-labelledby="h-model">
+  <div class="text">
+    <h2 id="h-model">Model selection</h2>
+    <p>Claude has very many different model classes and different versions in each class. There’s Haiku, Sonnet, Opus and Fable (listed in order of capability). Of these, Fable is not available by default on the Pro plan and can only be accessed by purchasing <button data-term="Extra usage you pay for on top of your monthly plan.">“usage credits”</button>. Of the other three, the most capable model and class is Opus 5.5.</p>
+    <p>For each model and class combination, you can also set an <button data-term="How much thinking Claude does before it answers.">effort level</button> which ranges from low, medium, high, extra and max. For example, you can choose Opus 5.5 for a task and set it on low effort. Through much experimentation, I have settled on <a href="#ps">Opus 5.5 medium</a> as my daily driver for the kind of tasks I do. For everyday tasks, medium is perfectly capable of handling many diverse, creative tasks thrown at it, you are not likely to see much difference using higher effort levels (despite higher effort levels using more of the usage limit), ergo the classic case of killing a fly with a sledgehammer. Higher effort levels move the needle for truly complex and uniquely demanding work.</p>
+  </div>
+
+  <p class="note simnote demonote">The below demo compares results for a task given to Claude at different effort levels.</p>
+  <div class="sh-console effort" id="effort" role="group" aria-label="Compare effort levels">
+    <p class="prompt"><span>Prompt</span>Design a poster for a night market</p>
+    <div class="sh-display" id="screen"><span id="read" aria-hidden="true">medium</span></div>
+    <div class="field"><h3>Result</h3><div class="two" id="field"></div></div>
+    <div id="dial"></div>
+    <p class="note">Turn the dial to switch between different effort levels. Notice the lack of significant difference beyond medium effort. Note, however, that this result is for illustrative purposes.</p>
+  </div>
+
+  <div class="text">
+    <p>Depending on the kind of tasks you do, your model selection may vary. Document creation and editing (slides, Word documents, PDFs etc.), report analysis and so on can be handled by a model like <a href="#ps">Sonnet 5.5</a> on medium effort. More creative work like design, coding etc. can be done by Opus 5.5 medium. Even more demanding work, like game development with complex physics, would get the best result from a frontier model like Fable. But for most daily work, Opus 5.5 medium is perfectly capable of handling whatever you throw at it.</p>
+  </div>
+</section>
+
+<section id="usage-limits" aria-labelledby="h-usage">
+  <div class="text">
+    <h2 id="h-usage">Usage limits</h2>
+    <p>I was initially sceptical that Claude’s usage limits might be as restrictive on the Pro plan as on the free tier. Safe to say, my initial reservations have been assuaged. With reasonable use, the usage limits are generous. In fact, I dare say that, unless you intentionally throw demanding, rigorous tasks at Claude, you are unlikely to max out the usage limits on the Pro plan.</p>
+    <p>Claude has two kinds of usage limits: a <span class="nb">5-hour</span> limit and a weekly limit. The <span class="nb">5-hour</span> limit counts from the first time you send a message until the next 5 hours, while the weekly limit resets at a fixed time every week. I don’t much bother about the <span class="nb">5-hour</span> limit (I hardly reach it anyway) but focus more on making sure I max out the weekly limit before it resets.</p>
+  </div>
+
+  <div class="text">
+    <p>As I already mentioned, Opus 5.5 medium is majorly sufficient for everyday use for creative work. Higher effort levels may produce better results, but consume higher portions of the usage limit. In terms of effort:reward ratio, medium effort shines. Higher effort levels should be reserved for uniquely complex, demanding tasks.</p>
+    <p>Different kinds of tasks also use up your limits differently. Motion design, UI design, 3D modelling and browser automation consume larger amounts. Less creative tasks consume less.</p>
+  </div>
+
+  <p class="note simnote demonote">This demo shows how different kinds of tasks use up the <span class="nb">5-hour</span> and weekly usage limits. Tap each kind of task to see its usage. Note the higher usage at Max effort.</p>
+  <div class="sh-console rc" id="receipt" role="group" aria-label="Print what each task uses">
+    <div class="rc-win">
+      <p class="rc-cap"><span>5-hour limit</span><b><span class="n">0%</span><span class="u"> used</span></b></p>
+      <svg class="rc-svg" aria-hidden="true"><defs><clipPath id="rc-clip"><rect x="-900" y="-1800" width="1800" height="1804"/></clipPath><pattern id="rc-hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V3" stroke="#23292E" stroke-width="2"/></pattern></defs><g class="loose"></g><g class="feed" clip-path="url(#rc-clip)"></g></svg>
+      <div class="who"></div>
+      <div class="rc-bar" aria-hidden="true"><svg><defs><pattern id="rc-teeth" width="8" height="7" patternUnits="userSpaceOnUse"><path d="M0 7V4L4 0L8 4V7Z"/></pattern></defs><rect width="100%" height="7" fill="url(#rc-teeth)"/></svg><span>Tear off any time</span></div>
+    </div>
+    <div class="rc-jobs"><button class="job doc"><svg aria-hidden="true"></svg><span>Edit Document</span></button><button class="job web"><svg aria-hidden="true"></svg><span>Use Browser</span></button><button class="job ui"><svg aria-hidden="true"></svg><span>Design UI</span></button><button class="job solid" aria-label="Make a 3D model"><svg aria-hidden="true"></svg><span>3D model</span></button></div>
+    <button class="rc-max"><span>Max effort</span></button>
+    <div class="rc-week">
+      <svg class="rc-roll" viewBox="0 0 96 96" aria-hidden="true"><defs><clipPath id="rc-hole"><circle cx="48" cy="48" r="45"/></clipPath></defs><circle cx="48" cy="48" r="48" fill="var(--edge)"/><circle cx="48" cy="48" r="45" fill="var(--ink)"/><g clip-path="url(#rc-hole)"><path class="tail" stroke="#fff" stroke-width="3.5" fill="none"/><g class="spin"><circle class="disc" fill="#fff"/><g class="rings"></g><circle r="11" fill="var(--pink)"/><path d="M0-11V-5M9.5 5.5L4.3 2.5M-9.5 5.5L-4.3 2.5" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><circle r="3" fill="var(--ink)"/></g></g></svg>
+      <div class="sh-display rc-read"><b>100% left</b><span>of the week</span></div>
+      <button class="sh-key new" type="button" aria-label="New week" title="New week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.200 12a7.800 7.800 0 1 0 2.500-5.700L4.200 8.600M4.200 4v4.600h4.600"/></svg></button>
+    </div>
+    <button class="tear" aria-label="5 hours later"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 12a8.500 8.500 0 1 1-2.800-6.300L20.500 8M20.500 3v5h-5M12 7.500V12l3 2"/></svg><span>+5 hours</span></button>
+    <p class="say" aria-hidden="true"></p><p class="sr" aria-live="polite"></p>
+    <p class="note">The lengths are a sketch, but the 4x for max is Claude’s own figure.</p>
+  </div>
+
+</section>
+
+<section id="capability" aria-labelledby="h-cap">
+  <div class="text">
+    <h2 id="h-cap">Capability</h2>
+    <p>I have used Opus 5.5 for a slew of diverse tasks, ranging from complex UI design, video generation, 3D modelling, sound synthesis, browser automation and coding to orchestrating complex tasks, and it has handled them all while staying within usage limits. For astute users, there are massive productivity gains if one steers Claude aright.</p>
+  </div>
+
+  
+
+  <div class="text">
+    <p>One tenet I use when working with Claude is to push the limits and boundaries of complexity and what’s considered feasible and possible. With the productivity unlock that Claude allows, one can 10x to 100x their productive output. The productivity boost should mean taking on even more ambitious and complex projects, as Addy Osmani argues in <a href="https://x.com/addyosmani/status/2128026328871952420">Your Ambition is your Agent’s Bottleneck</a> and <a href="https://x.com/addyosmani/article/2132737146096353512">How I use Claude Code to build apps</a>. The only limit really is one’s imagination.</p>
+  </div>
+
+  <push-wall></push-wall>
+
+  <div class="text">
+    <p>I will now discuss examples of my workflows using Claude.</p>
+  </div>
+</section>
+
+<section id="connectors" aria-labelledby="h-con">
+  <div class="text">
+    <h2 id="h-con">Connectors</h2>
+    <p>The concept of connectors is probably not foreign to the more technical readers. Using connectors unlocks a major part of Claude: it goes from being a simple chatbot to being a collaborator. Connectors allow Claude to talk to your other applications outside its native chat environment. Think Gmail, Slack, Notion, GitHub, Google Drive, Google Calendar (and other G Suite applications), Microsoft 365, ClickUp and so on.</p>
+  </div>
+
+  <con-sim></con-sim>
+
+  <div class="text">
+    <p>This allows you to give Claude a prompt like “Read my Slack messages for this channel and open a GitHub PR for any issues which require code fixes”. Claude will kick off and execute the task across different applications because of connectors. Claude’s help centre explains <a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">how to set up and use connectors</a>.</p>
+  </div>
+</section>
+
+<section id="claude-code" aria-labelledby="h-code">
+  <div class="text">
+    <h2 id="h-code">Claude Code</h2>
+    <p>Another superpower is Claude Code. You can use Claude Code on the cloud, in the terminal, and directly inside <button data-term="The apps programmers write code in.">IDEs</button> such as VS Code, as an extension. I use Claude Code in VS Code as an extension, as well as on the cloud.</p>
+    <p>Working with Claude Code in the cloud means Claude can use its own computers to make code changes without needing access to yours. This means you can start a task on your PC and continue from your phone on the go, because the task is running on infrastructure managed by Anthropic. This unlocks massive productivity gains.</p>
+    <p>An example of how I’ve used this to my advantage is running computationally expensive workflows on the cloud, which would have been too expensive to run on my own PC.</p>
+    <p>There has been much fuss about Claude Code in the terminal, but I don’t much fancy coding in the terminal and don’t use this feature. Check out more official info about Claude Code <a href="https://code.claude.com/docs/en/overview">here</a>.</p>
+  </div>
+</section>
+
+<section id="plugins-skills" aria-labelledby="h-skills">
+  <div class="text">
+    <h2 id="h-skills">Plugins and skills</h2>
+    <p>Claude is very capable, but it needs human oversight and creative direction to execute tasks tastefully. Without this, what you can achieve with Claude (or any other LLM model for that matter) is limited. This is a problem that plugins and skills try to solve. Essentially, plugins and skills are “super prompts”, created by experts and professionals in certain fields, that describe to Claude how a task should be done in order to build to the highest quality possible.</p>
+    <p>No amount of “make it pop” or “make no mistakes” can truly replace communicating the right words to Claude. This is where a skill comes in. It speaks to Claude in exact technical terms, and allows it to produce better results than when given vague prompts. You can create your own skills for repeated work.</p>
+    <p>Take mobile-responsiveness, for example. Instead of prompting “make it look good on phones”, communicating in super-clear, technical terms such as by using the <a href="https://github.com/emilkowalski/skills/tree/main/skills/mobile-native">mobile-native skill</a> will produce a far superior result.</p>
+    
+  </div>
+
+  <p class="note simnote demonote">Slide the yellow icon below to see the difference in results between generic prompts and communicating with specific terms such as by using a skill.</p>
+  <skill-shot></skill-shot>
+
+  <div class="text">
+    <p>Claude’s help centre explains how to <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">add skills to Claude on the web</a>, and the Claude Code docs cover <a href="https://code.claude.com/docs/en/skills">using them on your PC</a>. Be careful to only install skills from sources you trust, because attackers recently <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/">hid malware in thousands of them</a>.</p>
+  </div>
+</section>
+<section id="iteration" aria-labelledby="h-iter">
+  <div class="text">
+    <h2 id="h-iter">Iteration</h2>
+    <p>Skills help to reduce the generic feel of Claude’s output. Another thing that helps is iteration. Claude’s first attempt is rarely what you should go for, nor is it the best result Claude can give.</p>
+    <p>When assigning any task to Claude, breaking it down into smaller, finer sections and iterating on these sections gives far superior results to loading everything into Claude at once.</p>
+    <p>For example, if I want Claude to analyse a large codebase, instead of feeding it a prompt like “Analyse this codebase”, I would rather say: “Break this codebase down into different sections and logical boundaries. For each section, do a detailed analysis and suggest ideas for quality improvement”. Claude then analyses the codebase section by section, and gives superior answers compared to looking at the entire codebase at once.</p>
+    <p>For each idea it gives to improve code quality, we can iterate on different solutions, producing stellar results. The narrower the focus, the sharper the result. You can extrapolate this idea to any sufficiently complex task.</p>
+    <p>This approach takes more time, effort, care and intentionality, but it produces far superior results to one-shotted attempts.</p>
+  </div>
+</section>
+
+<section id="memory" aria-labelledby="h-mem">
+  <div class="text">
+    <h2 id="h-mem">Memory and chat search</h2>
+    <p>Claude doesn’t have the ability to read information from other chats by default. Every chat is like a sandbox, isolated from the others. I found this very limiting, because I don’t want to repeat the same thing across different chats. I also wanted Claude to know how I like to do things over time, so that it can infer some things without being explicitly told. This is the problem that memory and chat search solve.</p>
+    <p>Memory allows Claude to store some information about you and how you work, so that it can use it when doing adjacent work in a different context. Chat search allows it to look through your past chats, so they are no longer sandboxes. The two may appear to serve the same purpose, but they have different use cases.</p>
+    <p>Chat search is good for the one-off need to find a particular piece of information in a different chat. “What font did we use for that project yesterday?” is a good example, because Claude can search your past chats to find out. If you find that you are constantly asking Claude to look up the same piece of information, it may be better to ask it to store it in memory instead.</p>
+    <p>For example, I test UIs for responsiveness at particular screen sizes. Instead of telling Claude these sizes in every chat, I simply tell it: “Save the screen sizes I normally test UIs at for responsiveness in your memory, and make sure to always test at these sizes whenever we’re building a UI”. Now, whenever I’m building a UI, Claude knows to do this without being told. This is how Claude gets personalised to you.</p>
+    <p>Claude’s help centre explains <a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">how memory and chat search work, and how to turn them on</a>. Chat search needs a paid plan.</p>
+  </div>
+</section>
+
+<section id="claude-in-chrome" aria-labelledby="h-chrome">
+  <div class="text">
+    <h2 id="h-chrome">Claude in Chrome</h2>
+    <p>This is another powerful tool in Claude’s arsenal, and it is really impressive. Essentially, <a href="https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome">Claude in Chrome</a> allows Claude to use your browser like a normal person would. It can open tabs, browse web pages, fill in forms and more; essentially, anything a human can do with a browser, Claude can do the same.</p>
+    <p>Personally, if I want Claude to perform an action on a web page such as filling a form, sending a message or reading a piece of information, Claude can open the web page and take the necessary action. This is particularly useful for web pages that Claude finds difficult to read from a link alone. Ordinarily, if you give Claude a link in the chat window, it fetches the page’s content itself. This doesn’t work for some web pages, especially if the content is <button data-term="Built by code inside your browser after the page opens, so fetching the page alone can find it nearly empty.">client-side rendered</button>. For these, Claude can simply open the page in the browser.</p>
+  </div>
+
+  <chrome-sim></chrome-sim>
+
+  <div class="text">
+    <p class="note">This is a simplified simulation, and the sites are made up. Real tasks take longer, and Claude can make mistakes, so check what it has done and make the riskier decisions yourself.</p>
+    <p>A caveat. The extension only officially supports Google Chrome. I’ve also seen that it consumes the usage limit at a noticeably faster pace, but it is worth it in my opinion.</p>
+    <p>Careful and responsible use is important too. Claude can operate web pages like a human, so care must be taken to make sure it doesn’t take destructive actions. For example, if you allow it, Claude could permanently delete your files or emails. Anthropic has a guide to <a href="https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely">using it safely</a>.</p>
+  </div>
+</section>
+
+<section id="claude-desktop" aria-labelledby="h-desktop">
+  <div class="text">
+    <h2 id="h-desktop">Claude Desktop</h2>
+    <p>Unfortunately, when I tried to install Claude Desktop, it wasn’t compatible with the version of Windows installed on my PC. However, Claude Desktop would allow Claude to operate a PC like a human would, opening apps and taking actions as necessary. Like Claude in Chrome, this would mean that mundane, repetitive tasks can be delegated to Claude, freeing up time for more creative work. Here is the <a href="https://support.claude.com/en/collections/16163169-claude-desktop">official guide to using it</a>.</p>
+  </div>
+</section>
+
+<section id="claude-duet" aria-labelledby="h-duet">
+  <div class="text">
+    <h2 id="h-duet">Claude Duet</h2>
+    <p><a href="https://claude.com/resources/articles/claude-duet-waitlist-lifted">Claude Duet</a> only came out of its research preview in December 2026, and will improve with time.</p>
+    <p>Claude Duet runs in the cloud with its own computer and browser, so it can keep working while you’re away. Where other Claude interfaces are reactive, Claude Duet is designed to be proactive.</p>
+    <p>I’ll explain. One of the prompts I gave Claude Duet is to check my email every day for any mails from GitHub, summarise them and give me an action plan for any items that need my attention. This proactive nature unlocks even more possibilities.</p>
+  </div>
+</section>
+
+<section id="conclusion" aria-labelledby="h-end">
+  <div class="text">
+    <h2 id="h-end">Concluding remarks</h2>
+    <p>The ideas discussed in this article are only a part of the more impressive things that can be achieved with LLMs such as Claude. Genuinely, the possibilities are endless.</p>
+    <p>Technology has always opened the door to more expressions of creativity, and AI is no different. I believe it is important to be able to leverage technology to improve productivity and unlock more creative ideas. Thanks for reading!</p>
+  </div>
+</section>
+
+<section id="attribution" aria-labelledby="h-attr">
+  <div class="text">
+    <h2 id="h-attr">Attribution</h2>
+    <p>I drew inspiration for this article from <a href="https://www.joshwcomeau.com/">Josh Comeau’s blog</a> and <a href="https://planetscale.com/blog">PlanetScale’s blog</a>.</p>
+    <p id="ps"><em>PS: Opus 5.6 and Sonnet 5.6 were released while this article was in writing. Perhaps I’ll review these in a future article :)</em></p>
+  </div>
+</section>
+
+<footer class="signoff">
+  <p>Written with <span role="img" aria-label="love">❤️</span> <span class="nb">by John Akindipe</span></p>
+  <p class="links"><a href="https://github.com/JohnAkindipe" aria-label="John Akindipe on GitHub" title="John Akindipe on GitHub"><svg viewBox="0 0 496 512" aria-hidden="true"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></a><a href="https://linkedin.com/in/john-akindipe-9a1812249" aria-label="John Akindipe on LinkedIn" title="John Akindipe on LinkedIn"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></a><a href="https://x.com/Janhublot" aria-label="John Akindipe on X" title="John Akindipe on X"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></svg></a></p>
+</footer>
+</article>
+
+<nav class="contents" aria-labelledby="h-contents">
+  <div>
+    <h2 id="h-contents">In this article</h2>
+    <ol>
+      <li><a href="#introduction">Introduction</a></li>
+      <li><a href="#model-selection">Model selection</a></li>
+      <li><a href="#usage-limits">Usage limits</a></li>
+      <li><a href="#capability">Capability</a></li>
+      <li><a href="#connectors">Connectors</a></li>
+      <li><a href="#claude-code">Claude Code</a></li>
+      <li><a href="#plugins-skills">Plugins and skills</a></li>
+      <li><a href="#iteration">Iteration</a></li>
+      <li><a href="#memory">Memory and chat search</a></li>
+      <li><a href="#claude-in-chrome">Claude in Chrome</a></li>
+      <li><a href="#claude-desktop">Claude Desktop</a></li>
+      <li><a href="#claude-duet">Claude Duet</a></li>
+      <li><a href="#conclusion">Concluding remarks</a></li>
+      <li><a href="#attribution">Attribution</a></li>
+    </ol>
+    <svg class="here" viewBox="0 0 10 20" aria-hidden="true"><path d="M1 1.500H9M1 18.500H9M5 1.500V18.500"/></svg>
+  </div>
+</nav>
+
+<div id="guide"></div>
+</main>
+
+<script src="js/hills.js"></script>
+<script src="js/bundle.js"></script>
+<script src="js/guide.js"></script>
+<script src="js/model.js"></script>
+<script src="js/kit.js"></script>
+<script src="js/limits.js"></script>
+<script src="js/art.js"></script>
+<script src="js/wall.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/skill.js"></script>
+<script src="js/chromeart.js"></script>
+<script src="js/chromesim.js"></script>
+<script src="js/contents.js"></script>
+</body>
+</html>

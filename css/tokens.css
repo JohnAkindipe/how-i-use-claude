@@ -1,0 +1,63 @@
+/* Soft hardware design system, generated from tokens.json */
+@font-face{font-family:'Instrument Sans';font-weight:400 700;font-display:swap;src:url(../fonts/InstrumentSans-Variable.woff2) format('woff2')}
+@font-face{font-family:'DM Mono';font-weight:400;font-display:swap;src:url(../fonts/DMMono-Regular.woff2) format('woff2')}
+:root{
+  --page:#F8FAFB;
+  --shell:#E4EAEE;
+  --key:#FFFFFF;
+  --edge:#C3CAD0;
+  --track:#C9D0D6;
+  --mark:#6F7A83;
+  --ink:#23292E;
+  --ink-soft:#4A545C;
+  --unlit:#48525A;
+  --lime:#DDF26B;
+  --cobalt:#2F55E8;
+  --cobalt-deep:#2645C6;
+  --green:#0C5B4C;
+  --sky:#A8D4F4;
+  --yellow:#FFD94F;
+  --pink:#F6B9D0;
+  --morning:#F8C6D3;
+  --evening:#FFBE85;
+  --hill:#6FB3A4;
+  --sky-light:#DDEFFB;
+  --effort-low:#C3EA88;
+  --effort-medium:#D0EF79;
+  --effort-high:var(--lime);
+  --effort-extra-high:#E9EB5E;
+  --effort-max:#F5E253;
+  --space-4:4px;
+  --space-8:8px;
+  --space-12:12px;
+  --space-16:16px;
+  --space-24:24px;
+  --space-32:32px;
+  --space-44:44px;
+  --space-52:52px;
+  --space-56:56px;
+  --space-72:72px;
+  --space-88:88px;
+  --gutter:18px;
+  --radius-tip:10px;
+  --radius-control:14px;
+  --radius-console:26px;
+  --radius-full:999px;
+  --shadow-knob:0 6px 10px -6px rgba(35, 41, 46, 0.4);
+  --shadow-tip:0 8px 20px -8px rgba(35, 41, 46, 0.45);
+  --text-max:680px;
+  --contents:244px;
+  --page-max:1080px;
+  --reach:10px;
+  --reach-wide:32px;
+  --tap:44px;
+  --press:120ms;
+  --turn:220ms;
+  --tip:140ms;
+  --tint:320ms;
+  --hop:520ms;
+  --settle:cubic-bezier(0.23, 1, 0.32, 1);
+  --travel:cubic-bezier(0.77, 0, 0.175, 1);
+  --font-sans:"Instrument Sans", system-ui, sans-serif;
+  --font-mono:"DM Mono", ui-monospace, monospace;
+}
