@@ -7,7 +7,8 @@ const lerp=(a,b,p)=>a+(b-a)*p,cl=v=>max(0,min(1,v)),n1=v=>v.toFixed(1),step=p=>{
 const mix=(a,b,p)=>{const f=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));a=f(a);b=f(b);return`rgb(${a.map((v,i)=>Math.round(lerp(v,b[i],p)))})`};
 const css=getComputedStyle(document.documentElement),tone=n=>css.getPropertyValue('--'+n).trim(),MORNING=tone('morning'),MIDDAY=tone('sky'),EVENING=tone('evening');
 const hours=t=>t<.3?'Morning':t<.72?'Midday':'Evening';
-let t=.12,to=t,s=0,raf=0,last=0,held=null,used=false,rock=0,G;
+const START=.12,disc=sun.querySelector('i');
+let t=START,to=t,s=0,raf=0,last=0,held=null,used=false,G;
 
 const spot=t=>({x:lerp(G.x0,G.x1,t),y:G.top+(2*t-1)**2*G.drop});
 function build(){
@@ -26,7 +27,7 @@ function build(){
   draw();
 }
 function draw(){
-  const v=cl(t+rock),p=spot(v),air=v<.4?mix(MORNING,MIDDAY,step((v-.17)/.23)):v<.62?MIDDAY:mix(MIDDAY,EVENING,step((v-.62)/.34));
+  const v=cl(t),p=spot(v),air=v<.4?mix(MORNING,MIDDAY,step((v-.17)/.23)):v<.62?MIDDAY:mix(MIDDAY,EVENING,step((v-.62)/.34));
   band.style.backgroundColor=air;theme.content=air;
   sun.style.transform=`translate(${n1(p.x)}px,${n1(p.y)}px)`;
   sun.style.setProperty('--disc',mix('#FFF8DF','#FFE06A',v));sun.style.setProperty('--rim',mix('#D9A79C','#DE8748',v));
@@ -43,19 +44,21 @@ function point(p,a){
 function go(){if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}
 function tick(n){raf=0;const dt=min(.032,max(.001,(n-last)/1000));last=n;
   if(held!==null){t=to;s=0}else{s+=((to-t)*170-s*20)*dt;t+=s*dt}
-  if(hint0){const k=(n-hint0)/1000;rock=k<.9?.035*sin(k/.9*PI):0;point(1-(1-cl(k/.6))**3,cl(k*8)*(1-cl((k-1.15)/.35)));if(k>=1.6){hint0=0;point(0,0);if(++rocks<3)wait=setTimeout(nudge,5000)}}
+  if(hint0){const k=(n-hint0)/1000;point(1-(1-cl(k/.6))**3,cl(k*8)*(1-cl((k-1.15)/.35)));if(k>=1.6){hint0=0;point(0,0);if(++rocks<3)wait=setTimeout(nudge,5000)}}
   if(held===null&&!hint0&&abs(to-t)<.0005&&abs(s)<.001){t=to;s=0}else raf=requestAnimationFrame(tick);
   draw()}
-function hush(){hint0=0;rock=0;point(0,0);clearTimeout(wait)}
+function hush(){hint0=0;point(0,0);clearTimeout(wait)}
 function touched(){used=true;hush();sun.classList.remove('hint');sun.classList.add('moved')}
 
-/* the sun leans the way it can go, a dotted arrow shows the path, and a label says what to do: three times at most, and never again once it has been moved */
+/* until it is first moved, the sun keeps giving a quick lean the way it can go (sun-lean in page.css, the slide to unlock button's own lean) under a label that says what to do. A dotted arrow shows the path, three times at most */
 let hint0=0,rocks=0,wait=setTimeout(nudge,calm()?0:900);
 function nudge(){if(used)return;sun.classList.add('hint');if(calm())point(1,1);else if(scrollY<200){hint0=performance.now();go()}}
 
-sun.addEventListener('pointerdown',e=>{if(held!==null||e.button)return;held=e.pointerId;sun.setPointerCapture(held);sun.off=spot(cl(t+rock)).x-e.clientX;to=t=cl(t+rock);hush();sun.classList.add('held','byhand')});
+sun.addEventListener('pointerdown',e=>{if(held!==null||e.button)return;held=e.pointerId;sun.setPointerCapture(held);
+  /* caught mid-lean: carry on from where it is on screen */
+  to=t=cl(t+(parseFloat(getComputedStyle(disc).translate)||0)/(G.x1-G.x0));s=0;sun.off=spot(t).x-e.clientX;hush();draw();sun.classList.add('held','byhand')});
 sun.addEventListener('pointermove',e=>{if(e.pointerId!==held)return;const at=cl((e.clientX+sun.off-G.x0)/(G.x1-G.x0));if(abs(at-to)<.002)return;if(!used)touched();to=at;go()});
-for(const k of['pointerup','pointercancel','lostpointercapture'])sun.addEventListener(k,e=>{if(e.pointerId===held){held=null;sun.classList.remove('held')}});
+for(const k of['pointerup','pointercancel','lostpointercapture'])sun.addEventListener(k,e=>{if(e.pointerId===held){held=null;sun.classList.remove('held');if(!used){to=START;go()}}});
 sun.addEventListener('keydown',e=>{sun.classList.remove('byhand');const d={ArrowRight:.05,ArrowUp:.05,ArrowLeft:-.05,ArrowDown:-.05,PageUp:.2,PageDown:-.2}[e.key],to2=e.key==='Home'?0:e.key==='End'?1:d?cl(to+d):null;if(to2===null)return;e.preventDefault();touched();to=t=to2;s=0;draw()});
 let W=0;const size=()=>{const w=document.documentElement.clientWidth;if(w!==W){W=w;build();if(calm()&&!used&&sun.classList.contains('hint'))point(1,1)}};
 addEventListener('resize',size);size();document.fonts.ready.then(build);

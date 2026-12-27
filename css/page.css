@@ -21,6 +21,9 @@ body{margin:0;background:var(--page);color:var(--ink);font:400 18px/1.6 var(--fo
 #way{fill:var(--ink);transition:none}#way path{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 #sun span{position:absolute;left:-60px;width:120px;text-align:center;top:calc(var(--r) + 13px);color:var(--ink);font:500 16px/22px var(--font-sans);white-space:nowrap;opacity:0;translate:0 -6px;transition:opacity 200ms var(--settle),translate 200ms var(--settle);pointer-events:none}
 #sun.hint span{opacity:1;translate:0 0}
+/* the same lean as the slide to unlock button, until the sun is first moved */
+@keyframes sun-lean{0%,8%,34%,100%{translate:0}16%{translate:var(--lean,9px)}22%{translate:1px}28%{translate:calc(var(--lean,9px)*.67)}}
+@media(prefers-reduced-motion:no-preference){#sun.hint:not(.moved,.held) i{animation:sun-lean 3.2s var(--settle) infinite}}
 h1{width:fit-content;margin:0;font-weight:600;font-size:clamp(30px,11.2vw,40px);line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
 .byline span{white-space:nowrap}.byline{margin:14px 0 0;font-size:17px;line-height:1.4;color:var(--ink)}.byline b{font-weight:600}
 .text p{margin:0 0 1.1em;text-wrap:pretty}
@@ -37,7 +40,7 @@ section{padding-top:var(--space-32)}
 .note{margin:0;padding:2px 4px 4px;font-size:16px;line-height:1.5;color:var(--ink-soft);text-wrap:pretty}
 #guide{position:absolute;left:0;top:0;z-index:5;transform-origin:0 0;pointer-events:none;opacity:0}
 #guide.snap *{transition:none!important}
-@media(min-width:700px){:root{--demo-note:16px}#page{padding-inline:20px}.opening{padding:160px 0 310px}#sun{--r:40px}#sun span{font-size:17px}body{font-size:19px}h2{font-size:30px}section{padding-top:var(--space-44)}}
+@media(min-width:700px){:root{--demo-note:16px}#page{padding-inline:20px}.opening{padding:160px 0 310px}#sun{--r:40px;--lean:14px}#sun span{font-size:17px}body{font-size:19px}h2{font-size:30px}section{padding-top:var(--space-44)}}
 
 @media(min-width:760px){:root{--out:var(--reach-wide)}.effort{padding:32px!important}}
 @media(hover:hover) and (pointer:fine){.text a:hover{text-decoration-thickness:3px}#sun:hover i{scale:1.05}}
