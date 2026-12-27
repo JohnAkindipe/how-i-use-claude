@@ -7,7 +7,7 @@ con-sim h4{margin:0;font:600 16px/1.25 var(--font-sans)}
 .plate{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border-radius:9px;background:#fff;transition:box-shadow 260ms ease}.plate img{width:20px;height:20px;display:block}
 
 /* in the article */
-.simnote{margin:0 0 18px;padding:0;font-size:17px}.simnote .nb{white-space:nowrap}.simnote .ak{display:inline-grid;place-items:center;width:22px;height:22px;vertical-align:middle;translate:0 -1px;color:var(--ink)}.simnote .upk{width:26px;height:26px;margin:-2px 1px;border-radius:8px;background:var(--go);color:#fff}con-sim .simnote .ak svg{width:19px;height:19px}con-sim .simnote .upk svg{width:16px;height:16px;stroke-width:3}
+.simnote{margin:0 0 18px;padding:0;font-size:var(--demo-note)}.simnote .nb{white-space:nowrap}.simnote .ak{display:inline-grid;place-items:center;width:22px;height:22px;vertical-align:middle;translate:0 -1px;color:var(--ink)}.simnote .upk{width:26px;height:26px;margin:-2px 1px;border-radius:8px;background:var(--go);color:#fff}con-sim .simnote .ak svg{width:19px;height:19px}con-sim .simnote .upk svg{width:16px;height:16px;stroke-width:3}
 .intro{margin:0 calc(-1*var(--out)) 40px;padding:38px 14px 30px;border-radius:var(--radius-console);background:var(--board)}
 .greet{margin:0 0 20px;text-align:center;font:500 32px/1.15 var(--font-sans);letter-spacing:-.022em}
 .cmp{max-width:600px;margin:0 auto;padding:15px 15px 12px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px #0f2a1d14,0 14px 30px -24px #0f2a1daa}

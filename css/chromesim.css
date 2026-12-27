@@ -12,7 +12,7 @@ h4,h5,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}
 s{text-decoration-thickness:1.500px}
 
 /* in the article */
-.k-note{margin:0 0 18px;padding:0;font-size:17px}.k-key{display:inline-grid;place-items:center;width:26px;height:26px;margin:-2px 1px;border-radius:8px;background:var(--go);color:#fff;vertical-align:middle}.k-key svg{width:16px!important;height:16px!important;stroke-width:3!important}
+.k-note{margin:0 0 18px;padding:0;font-size:var(--demo-note)}.k-key{display:inline-grid;place-items:center;width:26px;height:26px;margin:-2px 1px;border-radius:8px;background:var(--go);color:#fff;vertical-align:middle}.k-key svg{width:16px!important;height:16px!important;stroke-width:3!important}
 .k-intro{position:relative;margin:0 calc(-1*var(--out)) 18px;padding:46px 14px 92px;border-radius:var(--radius-console);overflow:hidden;background:var(--night)}
 .k-greet{position:relative;margin:0 0 22px;text-align:center;font:500 34px/1.15 var(--font-sans);letter-spacing:-.022em;color:#fff}
 .k-cmp{position:relative;max-width:600px;margin:0 auto;padding:16px 16px 13px;border-radius:22px;background:#fff;box-shadow:0 24px 40px -22px #0B0C2ACC}

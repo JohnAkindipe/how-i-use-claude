@@ -58,7 +58,6 @@ const jobs = [...box.querySelectorAll('.rc-jobs button')], cut = $('.tear'), use
 let strip = new Strip(feed), falling = [], five = 0, week = 0, windows = 0, big = false, turn = 0, drawn = 0, S = 1, bw = 0, y0 = 0, roof = 0, size = .5, h = FLOOR, vh = 0, look = 0, on = false, touched = false, knows = false, hints = 0, timer = 0;
 const roll = new Spring(1, .5, .7, .001), drop = new Spring(0, .5, .55, .05), sq = new Spring(0, .3, .34, .002), loop = Kit.loop(frame), later = (ms, fn) => { clearTimeout(timer); timer = setTimeout(fn, ms); };
 const say = Kit.say($('.say'), {
-  start: 'Pick a task. The longer the strip, the more it used.',
   job: 'Editing a document at max used 25% of this 5-hour window.',
   max: 'At max effort, the same job takes 4x the paper or more.',
   medium: 'Back to medium effort.',
@@ -168,6 +167,6 @@ function fit() {
 }
 /* Caret drops in when the printer comes into view, and the first strip prints by itself */
 function enter() { on = calm() ? true : 'in'; who.style.opacity = 1; h = roof + 96 * size; vh = 0; go(); if (!touched) later(calm() ? 0 : 560, () => { if (!touched) print(2, true); }); }
-say('start', '', true); read(); fit(); new ResizeObserver(fit).observe(win); document.fonts.ready.then(fit);
+read(); fit(); new ResizeObserver(fit).observe(win); document.fonts.ready.then(fit);
 if (calm()) enter(); else { who.style.opacity = 0; const eye = new IntersectionObserver(([e]) => { if (e.isIntersecting) { eye.disconnect(); if (!on) enter(); } }, { threshold: .6 }); eye.observe(win); }
 })();
